@@ -11,6 +11,8 @@
 | CP07 | Reporte sin estudiantes | Archivo eliminado, opción 4 | Mensaje sin error ni división entre cero | "No hay estudiantes registrados. No se puede generar el reporte." | ✅ Aprobado |
 | CP08 | Guardar y recuperar | Registrar 5 estudiantes → opción 6 → volver a ejecutar → opción 2 | Se cargan los 5 registros sin duplicar | "Registros cargados: 5" y el listado muestra los 5; el archivo tiene 5 líneas | ✅ Aprobado |
 
+Las capturas de cada caso están en la carpeta `evidencias/`.
+
 ## Pruebas adicionales
 
 | Caso | Situación | Entrada | Resultado obtenido | Estado |

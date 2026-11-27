@@ -27,7 +27,8 @@ Examen-ALP-Calderon-Dorian/
 |   |-- Analisis.md
 |   `-- CasosDePrueba.md
 `-- evidencias/
-    `-- Ejecucion.png
+    |-- Ejecucion.png
+    `-- CP01..CP08 (capturas de cada caso de prueba)
 ```
 
 ## Compilación y ejecución
