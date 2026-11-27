@@ -8,6 +8,7 @@
 | Estudiante | Calderon Dorian |
 | Variante asignada | **Todas (A–H)**: se elige al iniciar el programa |
 | Lenguaje | Java (JDK 17 o superior) |
+| Repositorio | https://github.com/Doros-ia/Examen-ALP-Calderon-Dorian |
 
 ## Descripción del problema
 Sistema de consola para registrar, consultar, procesar y guardar las calificaciones de los estudiantes de una asignatura. Los registros se guardan en `datos/estudiantes.txt` y se recuperan automáticamente al iniciar. El sistema calcula el promedio, la nota máxima y la mínima, y el estado de cada estudiante, además de un reporte académico del curso.
