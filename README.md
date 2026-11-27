@@ -5,7 +5,7 @@
 
 | Dato | Valor |
 |---|---|
-| Estudiante | _Apellido Nombre_ |
+| Estudiante | Calderon Dorian |
 | Variante asignada | **C** (promedio mínimo de aprobación: **13**) |
 | Lenguaje | Java (JDK 17 o superior) |
 
@@ -14,7 +14,7 @@ Sistema de consola para registrar, consultar, procesar y guardar las calificacio
 
 ## Estructura
 ```
-Examen-ALP-Apellido-Nombre/
+Examen-ALP-Calderon-Dorian/
 |-- README.md
 |-- src/
 |   |-- Main.java              -> menú y flujo principal
