@@ -1,4 +1,6 @@
-# Casos de prueba – AulaLogic (Variante C, límite = 13)
+# Casos de prueba – AulaLogic
+
+Los casos CP01–CP08 se ejecutaron con la variante C (límite 13). El CP04 se repitió en **todas las variantes**.
 
 | Caso | Situación | Entrada | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|---|---|
@@ -13,6 +15,36 @@
 
 Las capturas de cada caso están en la carpeta `evidencias/`.
 
+## CP04 en todas las variantes
+
+En cada variante se registró un estudiante con promedio exactamente igual al límite y otro con un promedio menor al límite.
+
+| Variante | Límite | Notas (límite exacto) | Promedio | Estado | Notas (bajo el límite) | Promedio | Estado | Resultado |
+|---|---|---|---|---|---|---|---|---|
+| A | 11 | 11, 11, 11 | 11,00 | APROBADO | 11, 11, 10 | 10,67 | REPROBADO | ✅ |
+| B | 12 | 12, 12, 12 | 12,00 | APROBADO | 12, 12, 11 | 11,67 | REPROBADO | ✅ |
+| C | 13 | 13, 13, 13 | 13,00 | APROBADO | 13, 13, 12 | 12,67 | REPROBADO | ✅ |
+| D | 14 | 14, 14, 14 | 14,00 | APROBADO | 14, 14, 13 | 13,67 | REPROBADO | ✅ |
+| E | 15 | 15, 15, 15 | 15,00 | APROBADO | 15, 15, 14 | 14,67 | REPROBADO | ✅ |
+| F | 16 | 16, 16, 16 | 16,00 | APROBADO | 16, 16, 15 | 15,67 | REPROBADO | ✅ |
+| G | 17 | 17, 17, 17 | 17,00 | APROBADO | 17, 17, 16 | 16,67 | REPROBADO | ✅ |
+| H | 18 | 18, 18, 18 | 18,00 | APROBADO | 18, 18, 17 | 17,67 | REPROBADO | ✅ |
+
+Capturas: `evidencias/Variante_A_limite_11.png` … `evidencias/Variante_H_limite_18.png`.
+
+## Estado de los datos de prueba según la variante
+
+| Estudiante | Promedio | A (11) | B (12) | C (13) | D (14) | E (15) | F (16) | G (17) | H (18) |
+|---|---|---|---|---|---|---|---|---|---|
+| E001 | 15,00 | APR | APR | APR | APR | APR | REP | REP | REP |
+| E002 | 10,00 | REP | REP | REP | REP | REP | REP | REP | REP |
+| E003 | 19,00 | APR | APR | APR | APR | APR | APR | APR | APR |
+| E004 | 13,00 | APR | APR | APR | REP | REP | REP | REP | REP |
+| E005 | 12,33 | APR | APR | REP | REP | REP | REP | REP | REP |
+| **Aprobados** | | 4 | 4 | 3 | 2 | 2 | 1 | 1 | 1 |
+
+Los totales coinciden con el reporte del programa en cada variante.
+
 ## Pruebas adicionales
 
 | Caso | Situación | Entrada | Resultado obtenido | Estado |
@@ -21,6 +53,7 @@ Las capturas de cada caso están en la carpeta `evidencias/`.
 | CP10 | Nota negativa | -1 | Rechazada y se pidió de nuevo | ✅ |
 | CP11 | Opción no numérica | `abc` | "Valor no valido, ingrese un numero entero" sin que el programa se cayera | ✅ |
 | CP12 | Opción fuera de rango | 9 | "Opcion incorrecta. Ingrese un numero del 1 al 6." | ✅ |
+| CP13 | Variante no válida | `z`, `x1` y luego `c` | "Variante no valida…" dos veces; con `c` acepta la variante C | ✅ |
 
 ## Prueba de escritorio del reporte (datos de prueba)
 

@@ -6,7 +6,7 @@
 | Dato | Valor |
 |---|---|
 | Estudiante | Calderon Dorian |
-| Variante asignada | **C** (promedio mínimo de aprobación: **13**) |
+| Variante asignada | **Todas (A–H)**: se elige al iniciar el programa |
 | Lenguaje | Java (JDK 17 o superior) |
 
 ## Descripción del problema
@@ -28,7 +28,7 @@ Examen-ALP-Calderon-Dorian/
 |   `-- CasosDePrueba.md
 `-- evidencias/
     |-- Ejecucion.png
-    `-- CP01..CP08 (capturas de cada caso de prueba)
+    `-- capturas de CP01..CP08 y de las variantes A..H
 ```
 
 ## Compilación y ejecución
@@ -39,11 +39,17 @@ javac -encoding UTF-8 -d out src/*.java
 java -cp out Main
 ```
 
-Para cambiar de variante, modificar en `Main.java` las constantes `VARIANTE` y `LIMITE_APROBACION`.
+Al iniciar, el programa pide la variante asignada por el docente:
+
+| Variante | A | B | C | D | E | F | G | H |
+|---|---|---|---|---|---|---|---|---|
+| Promedio mínimo | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+
+Si se ingresa una letra no válida, se vuelve a pedir. El límite se obtiene con un `switch` en `obtenerLimite(char)`.
 
 ## Funcionalidades implementadas
 - **RF01** Registro con validación: código único, código y nombre sin estar vacíos y sin `;`, notas entre 0 y 20 (si la nota es incorrecta se vuelve a pedir). Las notas se guardan en un `int[]` y los estudiantes en un `ArrayList`.
-- **RF02** Promedio en `double` (sin división entera), nota máxima, nota mínima y estado APROBADO/REPROBADO.
+- **RF02** Promedio en `double` (sin división entera), nota máxima, nota mínima y estado APROBADO/REPROBADO según la variante elegida (A–H).
 - **RF03** Búsqueda por código con ficha completa, o un mensaje si el código no existe.
 - **RF04** Reporte con total, aprobados, reprobados, promedio general, % de aprobados, promedio más alto y más bajo, estudiantes bajo el promedio general y listado de mayor a menor (burbuja). El reporte controla la lista vacía.
 - **RF05** Persistencia con `FileWriter`/`BufferedWriter` y `FileReader`/`BufferedReader`, con carga automática, `try-catch`, manejo del archivo inexistente y reescritura completa sin duplicados. Los promedios y estados se recalculan al cargar.

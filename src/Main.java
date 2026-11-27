@@ -7,16 +7,15 @@ import java.util.Scanner;
  */
 public class Main {
 
-    // Cambiar segun la variante asignada: A=11, B=12, C=13, D=14, E=15, F=16, G=17, H=18
-    public static final char VARIANTE = 'C';
-    public static final double LIMITE_APROBACION = 13;
-
     public static final String RUTA_ARCHIVO = "datos/estudiantes.txt";
 
     private static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
-        GestionAcademica gestion = new GestionAcademica(LIMITE_APROBACION);
+        // La variante se elige al iniciar: A=11, B=12, C=13, D=14, E=15, F=16, G=17, H=18
+        char variante = leerVariante();
+        double limite = obtenerLimite(variante);
+        GestionAcademica gestion = new GestionAcademica(limite);
         GestorArchivos archivos = new GestorArchivos(RUTA_ARCHIVO);
 
         // Recuperacion automatica al iniciar
@@ -27,7 +26,7 @@ public class Main {
             }
         }
         System.out.println("Registros cargados: " + gestion.getEstudiantes().size()
-                + "  |  Variante " + VARIANTE + " (aprueba con " + LIMITE_APROBACION + ")");
+                + "  |  Variante " + variante + " (aprueba con " + (int) limite + ")");
 
         int opcion;
         do {
@@ -62,6 +61,37 @@ public class Main {
             }
             System.out.println();
         } while (opcion != 6);
+    }
+
+    /** Pide la variante asignada por el docente (A-H) hasta que sea valida. */
+    private static char leerVariante() {
+        System.out.println("Variantes: A=11  B=12  C=13  D=14  E=15  F=16  G=17  H=18");
+        while (true) {
+            System.out.print("Ingrese la variante asignada (A-H): ");
+            if (!sc.hasNextLine()) {
+                return 'C';
+            }
+            String texto = sc.nextLine().trim().toUpperCase();
+            if (texto.length() == 1 && obtenerLimite(texto.charAt(0)) > 0) {
+                return texto.charAt(0);
+            }
+            System.out.println("Variante no valida. Debe ser una letra de la A a la H.");
+        }
+    }
+
+    /** Devuelve el promedio minimo de aprobacion de cada variante, o -1 si no existe. */
+    public static double obtenerLimite(char variante) {
+        switch (variante) {
+            case 'A': return 11;
+            case 'B': return 12;
+            case 'C': return 13;
+            case 'D': return 14;
+            case 'E': return 15;
+            case 'F': return 16;
+            case 'G': return 17;
+            case 'H': return 18;
+            default:  return -1;
+        }
     }
 
     private static void mostrarMenu() {

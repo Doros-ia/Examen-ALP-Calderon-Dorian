@@ -3,12 +3,13 @@
 ## 1. Descripción
 La Universidad Técnica de Ambato necesita un sistema de consola para registrar, consultar, procesar y guardar las calificaciones de los estudiantes de una asignatura. Los registros se conservan en un archivo de texto y el sistema genera indicadores del rendimiento del curso.
 
-**Variante asignada:** C → promedio mínimo de aprobación = **13**.
+**Variantes:** el programa admite todas (A=11, B=12, C=13, D=14, E=15, F=16, G=17, H=18). La variante se pide al iniciar y se valida; el límite se obtiene con un `switch`.
 
 ## 2. Entrada – Proceso – Salida
 
 | Entrada | Proceso | Salida |
 |---|---|---|
+| Variante (char A–H) | Validar la letra y obtener el límite con `switch` | Límite de aprobación (11 a 18) |
 | Opción del menú (int) | `switch` dentro de un `do-while` que se repite hasta la opción 6 | Ejecución de la opción o mensaje "Opción incorrecta" |
 | Código (String), nombre (String) | Validar que no estén vacíos, no tengan `;` y que el código no se repita | Mensaje de error o continuación del registro |
 | 3 calificaciones (int) | Validar el rango 0–20 con `do-while` (se piden de nuevo si están mal) y guardarlas en `int[3]` | Objeto `Estudiante` agregado al `ArrayList` |
@@ -18,7 +19,7 @@ La Universidad Técnica de Ambato necesita un sistema de consola para registrar,
 
 ## 3. Fórmulas
 - **Promedio del estudiante** = (n1 + n2 + n3) / 3.0 → `double`, sin división entera.
-- **Estado** = `APROBADO` si promedio ≥ 13, si no `REPROBADO`.
+- **Estado** = `APROBADO` si promedio ≥ límite de la variante, si no `REPROBADO`.
 - **Promedio general** = Σ promedios / total de estudiantes (si total = 0 → 0).
 - **% aprobados** = aprobados × 100.0 / total (si total = 0 → 0).
 
@@ -53,6 +54,7 @@ La Universidad Técnica de Ambato necesita un sistema de consola para registrar,
 ## 5. Algoritmo del programa principal (pseudocódigo)
 ```
 INICIO
+  leer variante (A–H) y obtener límite
   lista ← GestorArchivos.leer()          // recuperación automática
   HACER
      mostrar menú

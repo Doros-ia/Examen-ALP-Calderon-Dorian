@@ -182,7 +182,7 @@ public class GestionAcademica {
         int reprobados = total - aprobados;
         double promedioGeneral = calcularPromedioGeneral();
 
-        System.out.println("Limite de aprobacion:   " + limiteAprobacion);
+        System.out.println("Limite de aprobacion:   " + (int) limiteAprobacion);
         System.out.println("Total de estudiantes:   " + total);
         System.out.println("Aprobados:              " + aprobados);
         System.out.println("Reprobados:             " + reprobados);
